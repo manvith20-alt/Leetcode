@@ -10,22 +10,46 @@
  */
 class Solution {
     public ListNode sortList(ListNode head) {
-        ArrayList<Integer> list = new ArrayList<>();
+        
         if(head == null || head.next == null){
             return head;
         }
-        ListNode curr = head;
-        while(curr != null){
-            list.add(curr.val);
-            curr = curr.next;
+        ListNode slow = head;
+        ListNode fast = head.next;
+
+        while(fast != null && fast.next!= null){
+            fast = fast.next.next;
+            slow = slow.next;
         }
-        Collections.sort(list);
-        curr = head;
-        int i=0;
-        while(curr != null){
-            curr.val = list.get(i++);
+        ListNode second = slow.next;
+        slow.next = null;
+
+        ListNode left = sortList(head);
+        ListNode right = sortList(second);
+        
+        return mergesort(left,right);
+    }
+    public ListNode mergesort(ListNode list1, ListNode list2){
+        ListNode dummy = new ListNode(0);
+        ListNode curr = dummy;
+
+        while(list1 != null && list2 != null){
+            if(list1.val <= list2.val){
+                curr.next=list1;
+                list1 = list1.next;
+            }
+            else{
+                curr.next = list2;
+                list2 = list2.next;
+            }
             curr = curr.next;
-        }
-        return head;
+       }
+       if(list1 != null){
+        curr.next = list1;
+       }
+       if(list2 != null){
+        curr.next = list2;
+       }
+       return dummy.next;
     }
 }
