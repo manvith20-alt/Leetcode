@@ -10,26 +10,42 @@
  */
 class Solution {
     public void reorderList(ListNode head) {
-        ArrayList<ListNode> list = new ArrayList<>();
-        ListNode curr = head;
+        if(head.next == null || head.next.next==null){
+            return;
+        }
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode second = slow.next;
+        slow.next = null;
+
+        ListNode curr = second;
+        ListNode prev = null;
 
         while(curr != null){
-            list.add(curr);
-            curr = curr.next;
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
         }
+
+        ListNode first = head;
+        second = prev;
+
+        while(second != null){
+            ListNode next1 = first.next;
+            ListNode next2 = second.next;
+
+            first.next = second;
+            second.next = next1;
         
-        int l = 0;
-        int r = list.size()-1;
-        while(l<r){
-            list.get(l).next = list.get(r);
-            l++;
-            if(l == r){
-                break;
-            }
-            list.get(r).next = list.get(l);
-            r--;
+            first = next1;
+            second = next2;
         }
-        list.get(l).next = null;
-        
     }
 }
