@@ -10,39 +10,24 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        if(head == null || head.next == null){
-            return head;
-        }
-        HashMap<Integer,Integer> map = new HashMap<>();
+       ListNode dummy = new ListNode(0);
+       dummy.next = head;
 
-        ListNode curr = head;
+       ListNode curr = head;
+       ListNode prev = dummy;
 
-        while(curr != null){
-            map.put(curr.val,map.getOrDefault(curr.val,0)+1);
-            curr = curr.next;
-        }
-        ArrayList<Integer> list = new ArrayList<>();
-        curr = head;
-
-        while(curr != null){
-            if(map.get(curr.val)==1){
-                list.add(curr.val);
+       while(curr != null){
+            if(curr.next != null && curr.val == curr.next.val){
+                while(curr.next != null && curr.val == curr.next.val){
+                    curr = curr.next;
+                }
+                prev.next = curr.next;
+            }
+            else{
+                prev = prev.next;
             }
             curr = curr.next;
-        }
-
-        if(list.size() == 0){
-            return null;
-        }
-
-        ListNode prev = null;
-        curr = head;
-        for(int i=0;i<list.size();i++){
-            curr.val = list.get(i);
-            prev = curr;
-            curr = curr.next;
-        }
-        prev.next = null;
-        return head;
+       }
+       return dummy.next;
     }
 }
