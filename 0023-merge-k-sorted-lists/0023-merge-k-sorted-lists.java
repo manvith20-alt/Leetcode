@@ -10,24 +10,36 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        ArrayList<Integer> list = new ArrayList<>();
-
-        for(ListNode head : lists){
-            while(head != null){
-                list.add(head.val);
-                head = head.next;
-            }
+        if(lists == null || lists.length==0){
+            return null;
         }
+       ListNode result = lists[0];
+       for(int i=1;i<lists.length;i++){
+            result = merge(result,lists[i]);
+       }
+       return result;
+    }
 
-        Collections.sort(list);
+    public ListNode merge(ListNode l1, ListNode l2){
         ListNode dummy = new ListNode(0);
-        ListNode curr = dummy;
-
-        for(int i=0; i<list.size();i++){
-            curr.next = new ListNode(list.get(i));
+        ListNode curr  = dummy;
+        while(l1 != null && l2 != null){
+            if(l1.val <= l2.val){
+                curr.next = l1;
+                l1 = l1.next;
+            }
+            else{
+                curr.next = l2;
+                l2 = l2.next;
+            }
             curr = curr.next;
         }
-
+        if(l1 != null){
+            curr.next = l1;
+        }
+        if(l2 != null){
+            curr.next = l2;
+        }
         return dummy.next;
     }
 }
