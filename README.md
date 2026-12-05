@@ -243,6 +243,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0321-create-maximum-number](https://github.com/manvith20-alt/Leetcode/tree/master/0321-create-maximum-number) |
 | [0394-decode-string](https://github.com/manvith20-alt/Leetcode/tree/master/0394-decode-string) |
 | [0402-remove-k-digits](https://github.com/manvith20-alt/Leetcode/tree/master/0402-remove-k-digits) |
+| [0445-add-two-numbers-ii](https://github.com/manvith20-alt/Leetcode/tree/master/0445-add-two-numbers-ii) |
 | [0496-next-greater-element-i](https://github.com/manvith20-alt/Leetcode/tree/master/0496-next-greater-element-i) |
 | [0503-next-greater-element-ii](https://github.com/manvith20-alt/Leetcode/tree/master/0503-next-greater-element-ii) |
 | [0735-asteroid-collision](https://github.com/manvith20-alt/Leetcode/tree/master/0735-asteroid-collision) |
@@ -325,6 +326,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0268-missing-number](https://github.com/manvith20-alt/Leetcode/tree/master/0268-missing-number) |
 | [0292-nim-game](https://github.com/manvith20-alt/Leetcode/tree/master/0292-nim-game) |
 | [0412-fizz-buzz](https://github.com/manvith20-alt/Leetcode/tree/master/0412-fizz-buzz) |
+| [0445-add-two-numbers-ii](https://github.com/manvith20-alt/Leetcode/tree/master/0445-add-two-numbers-ii) |
 | [0509-fibonacci-number](https://github.com/manvith20-alt/Leetcode/tree/master/0509-fibonacci-number) |
 | [0523-continuous-subarray-sum](https://github.com/manvith20-alt/Leetcode/tree/master/0523-continuous-subarray-sum) |
 | [1823-find-the-winner-of-the-circular-game](https://github.com/manvith20-alt/Leetcode/tree/master/1823-find-the-winner-of-the-circular-game) |
@@ -450,6 +452,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0206-reverse-linked-list](https://github.com/manvith20-alt/Leetcode/tree/master/0206-reverse-linked-list) |
 | [0234-palindrome-linked-list](https://github.com/manvith20-alt/Leetcode/tree/master/0234-palindrome-linked-list) |
 | [0328-odd-even-linked-list](https://github.com/manvith20-alt/Leetcode/tree/master/0328-odd-even-linked-list) |
+| [0445-add-two-numbers-ii](https://github.com/manvith20-alt/Leetcode/tree/master/0445-add-two-numbers-ii) |
 | [0622-design-circular-queue](https://github.com/manvith20-alt/Leetcode/tree/master/0622-design-circular-queue) |
 | [0641-design-circular-deque](https://github.com/manvith20-alt/Leetcode/tree/master/0641-design-circular-deque) |
 | [0707-design-linked-list](https://github.com/manvith20-alt/Leetcode/tree/master/0707-design-linked-list) |
