@@ -17,24 +17,21 @@ class Solution {
             list.add(dummy.val);
             dummy = dummy.next;
         }
-        int[] ans = new int[list.size()];
-        for(int i=0;i<list.size();i++){
-            if(i<list.size()-1){
-                int j = i+1;
-                while(j < list.size() && list.get(j) <= list.get(i)){
-                    j++;
-                }
-                if(j < list.size()){
-                    ans[i]=list.get(j);
-                }
-                else{
-                    ans[i]=0;
-                }
+        
+        int n = list.size();
+        int[] ans = new int[n];
+        
+        Stack<Integer> stack = new Stack<>();
 
+        for(int i=n-1;i>=0;i--){
+            while(!stack.isEmpty() && stack.peek()<= list.get(i))
+                stack.pop();
+
+            if(!stack.isEmpty()){
+                ans[i]=stack.peek();
             }
-            else{
-                ans[i]=0;
-            }
+            
+            stack.push(list.get(i));
         }
         return ans;
     }
