@@ -12,10 +12,9 @@ class Solution {
     public int[] nextLargerNodes(ListNode head) {
         ArrayList<Integer> list = new ArrayList<>();
 
-        ListNode dummy = head;
-        while(dummy != null){
-            list.add(dummy.val);
-            dummy = dummy.next;
+        while(head != null){
+            list.add(head.val);
+            head = head.next;
         }
         
         int n = list.size();
