@@ -15,8 +15,9 @@ class Node {
 
 class Solution {
     public Node copyRandomList(Node head) {
-        if(head == null) 
-            return null;
+        if(head == null){
+            return head;
+        }
 
         HashMap<Node, Node> map = new HashMap<>();
         Node curr = head;
