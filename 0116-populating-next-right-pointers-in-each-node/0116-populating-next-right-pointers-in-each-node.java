@@ -26,23 +26,23 @@ class Solution {
         if(root == null){
             return root;
         }
-        Deque<Node> queue = new ArrayDeque<>();
-        queue.offerLast(root);
+        Queue<Node> queue = new LinkedList<>();
+        queue.offer(root);
 
         while(!queue.isEmpty()){
             int size = queue.size();
             for(int i=0;i<size;i++){
-                Node node = queue.pollFirst();
+                Node node = queue.poll();
 
                 if (i != size - 1) {
-                    node.next = queue.peekFirst();
+                    node.next = queue.peek();
                 }
     
                 if(node.left != null){
-                    queue.offerLast(node.left);
+                    queue.offer(node.left);
                 }
                 if(node.right != null){
-                    queue.offerLast(node.right);
+                    queue.offer(node.right);
                 }
             }
         }
