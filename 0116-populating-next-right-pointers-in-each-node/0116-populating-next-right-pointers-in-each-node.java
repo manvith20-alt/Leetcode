@@ -33,12 +33,11 @@ class Solution {
             int size = queue.size();
             for(int i=0;i<size;i++){
                 Node node = queue.pollFirst();
-                Node nextnode = queue.pollFirst();
-                if(nextnode != null)
-                queue.offerFirst(nextnode);
-                if(i != size-1){
-                    node.next = nextnode;
+
+                if (i != size - 1) {
+                    node.next = queue.peekFirst();
                 }
+    
                 if(node.left != null){
                     queue.offerLast(node.left);
                 }
